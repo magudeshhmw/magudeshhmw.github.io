@@ -933,6 +933,23 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
 @media (prefers-reduced-motion:reduce){.ag-orbit2,.ag-o2i{animation:none}}
 .bento{max-width:none}
 
+/* ---------- Phones & touch tablets: smooth scrolling ----------
+   Glass blur on fixed bars/cards repaints on every scroll frame, so phones get solid surfaces instead.
+   Off-screen sections are skipped by the browser (content-visibility), so their animations cost nothing while scrolling. */
+@media (max-width:720px), (hover:none) and (pointer:coarse){
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  header.nav.scrolled{background:var(--bg)}
+  .tabbar,.card,.chip,.st-f,.float-card,.links{background:var(--card-solid)}
+  .hero-bg .blob{animation:none;filter:blur(48px)}
+  .sec,body>section{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+  #skills{content-visibility:visible}  /* rendering Skills all at once caused a visible hitch */
+  .sec-bg img[data-parallax]{transform:none!important}
+  header.nav,.tabbar{will-change:transform}
+  /* animations that repaint every frame (can't run on the GPU): show them static on phones */
+  .ag-orbit line,.bt-live i,.has-live::after,.bt-a>.bt-ring,.bt-a .bt-txt h3,.ag-row.typing::after{animation:none!important}
+  .bt-live i,.has-live::after{box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+}
+
 /* Reveal */
 .rv{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.up{transform:translateY(40px)}
@@ -1470,10 +1487,13 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
 
   /* Scroll: nav, progress, to-top, parallax, timeline */
   const nav = $('#nav'), prog = $('#progress'), top = $('#totop'), ring = $('#ttRing'), dr = $('#drawer');
-  const pars = $$('[data-parallax]');
-  let lastY = 0, ticking = false;
+  const touch = matchMedia('(max-width:720px), (hover:none) and (pointer:coarse)').matches;
+  const pars = touch ? [] : $$('[data-parallax]');
+  let lastY = 0, ticking = false, maxY = 1;
+  const measure = () => { maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
   const onScroll = () => {
-    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? y / max : 0;
+    const y = scrollY, p = Math.min(1, y / maxY);
+    const rects = pars.map(img => img.parentElement.getBoundingClientRect());  // read all layout first, then write
     nav.classList.toggle('scrolled', y > 10);
     if (y > 500 && y > lastY + 4 && !dr.classList.contains('open')) nav.classList.add('hide');
     else if (y < lastY - 4 || y <= 500) nav.classList.remove('hide');
@@ -1481,11 +1501,11 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
     prog.style.transform = `scaleX(${p})`;
     top.classList.toggle('show', y > 600);
     ring.style.strokeDashoffset = 157 - 157 * p;
-    if (!reduce) pars.forEach(img => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) img.style.transform = `translate3d(0,${(r.top + r.height / 2 - innerHeight / 2) * -(+img.dataset.parallax)}px,0)`; });
+    if (!reduce) pars.forEach((img, i) => { const r = rects[i]; if (r.bottom > 0 && r.top < innerHeight) img.style.transform = `translate3d(0,${(r.top + r.height / 2 - innerHeight / 2) * -(+img.dataset.parallax)}px,0)`; });
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
-  addEventListener('resize', onScroll); onScroll();
+  addEventListener('resize', () => { measure(); onScroll(); }); addEventListener('load', measure); new ResizeObserver(measure).observe(document.body); measure(); onScroll();
   top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
   /* Drawer */
@@ -1801,8 +1821,9 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
   /* Particle network in hero */
   const cv = $('#particles'), ctx = cv.getContext('2d'), hero = $('#home'); let W, H, pts = [], mouse = { x: -999, y: -999 }, run = true;
   const size = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(90, Math.round(W * H / 16000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, r: Math.random() * 1.8 + .8, o: Math.random() < .3 })); };
-  size(); addEventListener('resize', size);
+    const n = Math.min(touch ? 36 : 90, Math.round(W * H / (touch ? 22000 : 16000))); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4, r: Math.random() * 1.8 + .8, o: Math.random() < .3 })); };
+  let lastW = 0; const resize = () => { if (innerWidth !== lastW) { lastW = innerWidth; size(); } };  // phones fire resize when the address bar hides; ignore height-only changes
+  resize(); addEventListener('resize', resize);
   hero.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   hero.addEventListener('mouseleave', () => mouse.x = mouse.y = -999);
   new IntersectionObserver(([e]) => run = e.isIntersecting).observe(hero);

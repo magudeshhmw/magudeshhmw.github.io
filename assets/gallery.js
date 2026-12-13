@@ -137,6 +137,7 @@ window.GALLERY = {
     const cards = [];
     for (let k = 0; cards.length < Math.max(8, list.length) && k < 40; k++) list.forEach(a => { const im = a.imgs[k]; if (im && cards.length < Math.max(8, list.length)) cards.push({ a, im }); });
     const N = cards.length, step = 360 / N;
+    const touch = matchMedia('(max-width:720px), (hover:none) and (pointer:coarse)').matches;  // per-frame blur is too heavy for phones
     el.innerHTML = `
       <div class="gx-stage"><div class="gx-ring">${cards.map((c, i) => `
         <button class="gx-card" type="button" data-i="${albums.indexOf(c.a)}" style="--i:${i}" aria-label="Open album ${esc(c.a.title)}">
@@ -150,7 +151,7 @@ window.GALLERY = {
     const paint = () => {
       ring.style.transform = `translateZ(${-R}px) rotateX(-7deg) rotateY(${ang}deg)`;
       let best = -2, bi = 0;
-      cs.forEach((c, i) => { const d = Math.cos((i * step + ang) * Math.PI / 180); c.style.opacity = (.25 + .75 * (d + 1) / 2).toFixed(3); c.style.filter = d < .2 ? `blur(${((.2 - d) * 2.5).toFixed(2)}px) saturate(.7)` : ''; if (d > best) { best = d; bi = i; } });
+      cs.forEach((c, i) => { const d = Math.cos((i * step + ang) * Math.PI / 180); c.style.opacity = (.25 + .75 * (d + 1) / 2).toFixed(3); if (!touch) c.style.filter = d < .2 ? `blur(${((.2 - d) * 2.5).toFixed(2)}px) saturate(.7)` : ''; if (d > best) { best = d; bi = i; } });
       if (bi !== front) { front = bi; cs.forEach((c, i) => c.classList.toggle('front', i === bi)); const a = albums[+cs[bi].dataset.i];
         cap.querySelector('b').textContent = a.title; cap.querySelector('em').textContent = `${fmt(a.date)} · ${plural(a.imgs.length)}`; cap.dataset.i = cs[bi].dataset.i; cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop'); }
     };
