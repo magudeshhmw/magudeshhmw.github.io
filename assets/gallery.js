@@ -157,7 +157,7 @@ window.GALLERY = {
     };
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let vis = false;
-    const loop = () => { if (!drag) { if (!hover && !reduce) vel += (.12 - vel) * .02; else vel *= .9; ang += vel; } paint(); if (vis) requestAnimationFrame(loop); };
+    const loop = () => { if (touch && window.hmwScrolling && !drag) { if (vis) requestAnimationFrame(loop); return; } if (!drag) { if (!hover && !reduce) vel += (.12 - vel) * .02; else vel *= .9; ang += vel; } paint(); if (vis) requestAnimationFrame(loop); };
     const stage = el.querySelector('.gx-stage');
     stage.addEventListener('pointerdown', e => { drag = true; moved = false; x0 = lastX = e.clientX; a0 = ang; lastT = performance.now(); stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); });
     stage.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) moved = true; ang = a0 + dx * .35; const t = performance.now(); vel = (e.clientX - lastX) * .35 / Math.max(16, t - lastT) * 16; lastX = e.clientX; lastT = t; });

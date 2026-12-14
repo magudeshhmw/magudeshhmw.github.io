@@ -172,7 +172,7 @@ h1.name .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(8deg
 .socials-h a:hover{background:var(--orange);color:#fff;transform:translateY(-4px)}
 .socials-h svg{width:18px;height:18px}
 
-.hero-vis{position:relative;height:clamp(460px,38vw,680px);align-self:end}
+.hero-vis{position:relative;height:clamp(460px,max(38vw,100svh - 290px),700px);align-self:end}
 .sun{position:absolute;left:50%;bottom:6%;width:78%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(circle at 50% 45%,#ffe3b8 0%,#ffc06a 38%,#ff9a2a 62%,rgba(255,122,0,0) 72%);animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{transform:translateX(-50%) scale(1.04)}}
@@ -522,7 +522,7 @@ html[data-theme="dark"] .st-f{border-color:var(--line)}
 
 /* ---------- Journey road (roadmap + story card) ---------- */
 .jr{position:relative;height:clamp(360px,28vw,420px);max-width:1320px;margin:0 auto 46px}
-.jr-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-60px 100% -60px 0);transition:clip-path 1.8s cubic-bezier(.6,.1,.2,1)}
+.jr-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-60px 100% -60px 0);transition:clip-path 1s cubic-bezier(.6,.1,.2,1)}
 .jr.in .jr-svg{clip-path:inset(-60px -60px -60px 0)}
 .jr-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .jr-edge{stroke:rgba(140,165,255,.16);stroke-width:40}
@@ -535,7 +535,7 @@ html[data-theme="dark"] .st-f{border-color:var(--line)}
 .jr.in .jr-car{opacity:1}
 .jp{--s:clamp(58px,4.8vw,70px);position:absolute;left:0;top:0;width:var(--s);height:var(--s);padding:0;border:0;background:none;cursor:pointer;color:#fff;z-index:5;transform:translate(-50%,-50%) scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
 .jr.in .jp{transform:translate(-50%,-50%) scale(1)}
-.jr.intro .jp{transition-delay:calc(.5s + var(--d) * .2s)}
+.jr.intro .jp{transition-delay:calc(.2s + var(--d) * .1s)}
 .jp-ic{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 0 4px #0c1336,0 0 0 6px rgba(255,255,255,.18),0 14px 30px -10px var(--c1);filter:grayscale(.85) brightness(.6);transition:filter .5s,transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .45s}
 .jp-ic svg{width:44%;height:44%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .jp.done .jp-ic{filter:none}
@@ -549,7 +549,7 @@ html[data-theme="dark"] .st-f{border-color:var(--line)}
 .jp.hi .jp-lb{bottom:calc(100% + 16px)}
 .jp.lo .jp-lb{top:calc(100% + 16px)}
 .jr.in .jp-lb{opacity:1}
-.jr.intro .jp-lb{transition-delay:calc(.8s + var(--d) * .2s)}
+.jr.intro .jp-lb{transition-delay:calc(.35s + var(--d) * .1s)}
 .jp-lb::after{content:"";position:absolute;left:50%;width:2px;height:12px;margin-left:-1px;background:repeating-linear-gradient(rgba(255,255,255,.4) 0 3px,transparent 3px 6px)}
 .jp.hi .jp-lb::after{top:100%;margin-top:2px}.jp.lo .jp-lb::after{bottom:100%;margin-bottom:2px}
 .jp.hi .jp-lb{flex-direction:column}
@@ -587,7 +587,7 @@ html[data-theme="dark"] .st-f{border-color:var(--line)}
 .jd-main h3{font-size:clamp(24px,2.2vw,34px);line-height:1.15;letter-spacing:-.5px}
 .jd-co{color:#ffb35c;font-weight:600;font-size:17px;margin:4px 0 16px}
 .jd-main ul{list-style:none;display:grid;gap:10px;margin-bottom:18px}
-.jd-main li{position:relative;padding-left:34px;color:#c9d0ec;font-size:16px;animation:jdIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--k) * .1s)}
+.jd-main li{position:relative;padding-left:34px;color:#c9d0ec;font-size:16px;animation:jdIn .35s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.05s + var(--k) * .06s)}
 .jd-main li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:8px;background:color-mix(in srgb,var(--c1,#ff9a1f) 30%,transparent);border:1.5px solid var(--c1,#ff9a1f)}
 .jd-main li::after{content:"";position:absolute;left:7px;top:7px;width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .jd-main li a{color:#ffb35c;font-weight:600}
@@ -604,11 +604,11 @@ html[data-theme="dark"] .st-f{border-color:var(--line)}
 .jd-seg b{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
 .jd-seg b::after{content:"";position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--c1,#ff9a1f),#fff);border-radius:inherit}
 .jd-seg .full b::after{width:100%}
-.jd-seg .run b::after{animation:jdbar var(--dur,7s) linear forwards}
+.jd-seg .run b::after{animation:jdbar var(--dur,4.5s) linear forwards}
 .jd.paused .jd-seg .run b::after{animation-play-state:paused}
 .jd-seg button:hover b{background:rgba(255,255,255,.3)}
 @keyframes jdbar{to{width:100%}}
-.jd .swap{animation:jdIn .55s cubic-bezier(.2,.8,.2,1)}
+.jd .swap{animation:jdIn .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes jdIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (max-width:1060px){.jp-lb small{display:none}.jr-pen b{font-size:13px}}
 @media (max-width:720px){
@@ -948,7 +948,10 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
   /* animations that repaint every frame (can't run on the GPU): show them static on phones */
   .ag-orbit line,.bt-live i,.has-live::after,.bt-a>.bt-ring,.bt-a .bt-txt h3,.ag-row.typing::after{animation:none!important}
   .bt-live i,.has-live::after{box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+  .waves path,.fa path,.hero-bg .blob,.sun,.ach::after,.jr-lane,.ag-core{animation:none!important}
 }
+/* sections out of view: their animations stop until they scroll back in */
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
 
 /* Section links come back while scrolling up (phones/tablets) and when the mouse touches the top (desktop) */
 .sub-links{display:none}
@@ -981,13 +984,13 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
 }
 
 /* Reveal */
-.rv{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.up{transform:translateY(40px)}
-.rv.l{transform:translateX(-60px)}
-.rv.r{transform:translateX(60px)}
+.rv{opacity:0;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.up{transform:translateY(26px)}
+.rv.l{transform:translateX(-36px)}
+.rv.r{transform:translateX(36px)}
 .rv.z{transform:scale(.9)}
 .rv.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.d1{transition-delay:.06s}.d2{transition-delay:.12s}.d3{transition-delay:.18s}.d4{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,h1.name .ch,.motto span{opacity:1;transform:none}html{scroll-behavior:auto}.motto svg path{stroke-dashoffset:0}}
 
 /* ---------- Responsive ---------- */
@@ -1539,7 +1542,11 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
     if (!reduce) pars.forEach((img, i) => { const r = rects[i]; if (r.bottom > 0 && r.top < innerHeight) img.style.transform = `translate3d(0,${(r.top + r.height / 2 - innerHeight / 2) * -(+img.dataset.parallax)}px,0)`; });
     ticking = false;
   };
-  addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+  let scrollT; window.hmwScrolling = false;  // canvas/carousel loops rest while a finger is scrolling
+  addEventListener('scroll', () => { window.hmwScrolling = true; clearTimeout(scrollT); scrollT = setTimeout(() => window.hmwScrolling = false, 160);
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+  const offIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '150px 0px' });
+  $$('#home, .sec, body > section, footer').forEach(el => offIO.observe(el));
   addEventListener('resize', () => { measure(); onScroll(); }); addEventListener('load', measure); new ResizeObserver(measure).observe(document.body); measure(); onScroll();
   top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -1598,7 +1605,7 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
   /* Journey road: pixel-true path, car that drives between stops, story card with autoplay */
   (() => {
     const jr = $('#jr'); if (!jr) return;
-    const EXP = JSON.parse($('#expData').textContent), N = EXP.length, DUR = 7000;
+    const EXP = JSON.parse($('#expData').textContent), N = EXP.length, DUR = 4500;
     const svg = $('#jrSvg'), P = { edge: $('.jr-edge', svg), base: $('.jr-base', svg), lane: $('.jr-lane', svg), done: $('.jr-done', svg) };
     const car = $('#jrCar'), flag = $('#jrFlag'), jd = $('#jd'), jm = $('#jm'), fill = $('#jmFill'), grad = $('#jrG');
     const isMob = () => innerWidth <= 720, icon = e => `<svg viewBox="0 0 24 24">${e.icon}</svg>`;
@@ -1636,7 +1643,7 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
     const drive = to => {
       cancelAnimationFrame(anim);
       if (reduce || isMob()) { prog = to; paint(); return; }
-      const from = prog, dist = Math.abs(to - from), ms = Math.min(1600, 450 + dist * 1.1), t0 = performance.now();
+      const from = prog, dist = Math.abs(to - from), ms = Math.min(950, 320 + dist * .6), t0 = performance.now();
       const step = now => { const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; prog = from + (to - from) * e; paint(k < 1); if (k < 1) anim = requestAnimationFrame(step); };
       anim = requestAnimationFrame(step);
     };
@@ -1687,8 +1694,8 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
     new IntersectionObserver(([en]) => {
       visible = en.isIntersecting;
       if (visible && !started) {
-        jr.classList.add('in', 'intro'); setTimeout(() => jr.classList.remove('intro'), 2600);
-        setTimeout(() => { started = true; geo(); prog = 0; show(0); }, isMob() || reduce ? 0 : 1500);
+        jr.classList.add('in', 'intro'); setTimeout(() => jr.classList.remove('intro'), 1500);
+        setTimeout(() => { started = true; geo(); prog = 0; show(0); }, isMob() || reduce ? 0 : 700);
       } else if (visible) arm(); else hold();
     }, { threshold: .25 }).observe($('#experience .wrap'));
   })();
@@ -1700,7 +1707,7 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
     const bento = $('#bento'); if (!bento) return;
     let vis = false;
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    const until = async () => { while (!vis) await wait(400); };
+    const until = async () => { while (!vis || (touch && window.hmwScrolling)) await wait(vis ? 120 : 400); };
     const count = (el, a, b, ms, dp) => { const t0 = performance.now(); (function f(n) { const k = Math.min(1, (n - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = (a + (b - a) * e).toFixed(dp); if (k < 1) requestAnimationFrame(f); })(t0); };
     /* spotlight that follows the cursor */
     $$('.bt', bento).forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px'); }));
@@ -1863,8 +1870,10 @@ html[data-theme="dark"] .ag-o2i img.inv{filter:invert(1)}
   hero.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   hero.addEventListener('mouseleave', () => mouse.x = mouse.y = -999);
   new IntersectionObserver(([e]) => run = e.isIntersecting).observe(hero);
+  let fr = 0;
   (function draw() {
     requestAnimationFrame(draw); if (!run) return;
+    if (touch && (window.hmwScrolling || (fr++ & 1))) return;
     ctx.clearRect(0, 0, W, H);
     const dark = root.dataset.theme === 'dark', c = dark ? '120,160,255' : '61,123,255';
     for (const p of pts) {
