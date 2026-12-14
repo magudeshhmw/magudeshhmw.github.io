@@ -26,6 +26,10 @@ window.GALLERY = {
     const key = `hmw-gal-${G.repo}-${G.path}`, TTL = 3 * 3600e3;
     let saved = null; try { saved = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key) || 'null'); } catch (e) {}
     if (Array.isArray(saved)) saved = { t: 0, albums: saved };
+    /* a saved copy from before the albums were last changed (renamed/added) is thrown away */
+    const snap = Array.isArray(window.GALLERY_SNAPSHOT) ? window.GALLERY_SNAPSHOT : [];
+    const sig = a => a.map(x => x.title + ':' + x.imgs.length).sort().join('|'), ver = sig(snap);
+    if (saved && snap.length && saved.v !== ver) { saved = null; try { localStorage.removeItem(key); } catch (e) {} }
     if (saved && Date.now() - saved.t < TTL) return saved.albums;
     try {
       const res = await fetch(`https://api.github.com/repos/${G.user}/${G.repo}/git/trees/${G.branch}?recursive=1`);
@@ -41,7 +45,7 @@ window.GALLERY = {
         const dates = imgs.map(i => dateOf(i.name)).filter(Boolean).sort((a, b) => a - b);
         return { title: title.replace(/[-_]+/g, ' '), imgs, date: dates[0] ? dates[0].getTime() : 0 };
       }).sort((a, b) => (a.title === G.rootTitle) - (b.title === G.rootTitle) || b.date - a.date);
-      try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), albums })); } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: ver, albums })); } catch (e) {}
       return albums;
     } catch (e) {
       if (saved && saved.albums && saved.albums.length) return saved.albums;
