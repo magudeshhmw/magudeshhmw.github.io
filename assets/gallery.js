@@ -3,7 +3,7 @@
  * To add an event, add a folder of photos under GALLERY.path in the repo.
  */
 window.GALLERY = {
-  user: 'magudeshhmw', repo: 'its_me', branch: 'main', path: 'sample/image', rootTitle: 'Highlights',
+  user: 'magudeshhmw', repo: 'magudeshhmw.github.io', branch: 'main', path: 'sample/image', rootTitle: 'Highlights',
   person: 'Magudeshwaran H (Magudesh), AI developer from Salem, Tamil Nadu',  // used in photo descriptions for Google Images
   thumbs: true       // load resized previews through the free wsrv.nl image proxy (much faster than the full 5-10 MB photos); set false to always load originals
 };
@@ -14,7 +14,7 @@ window.GALLERY = {
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const RAW = `https://raw.githubusercontent.com/${G.user}/${G.repo}/${G.branch}/`;
-  const SITE = location.hostname === `${G.user}.github.io` ? `${location.origin}/${G.repo}/` : '';
+  const SITE = location.hostname === `${G.user}.github.io` ? `${location.origin}/${G.repo === location.hostname ? '' : G.repo + '/'}` : '';
   const own = u => SITE && u.startsWith(RAW) ? SITE + u.slice(RAW.length) : u;
   const altOf = (a, i) => esc(`${G.person}, at ${a.title}${i ? ` (photo ${i + 1})` : ''}`);
   const rawUrl = p => `https://raw.githubusercontent.com/${G.user}/${G.repo}/${G.branch}/${p.split('/').map(encodeURIComponent).join('/')}`;

@@ -3,7 +3,7 @@ The gallery normally reads albums live from GitHub; this copy is only used if Gi
 refuses (rate limit). Run it after adding albums:  python tools/update-albums.py
 Needs the GitHub CLI (gh) logged in."""
 import json, re, subprocess, urllib.parse, datetime, os
-USER, REPO, BRANCH, PATH, ROOT = 'magudeshhmw', 'its_me', 'main', 'sample/image', 'Highlights'
+USER, REPO, BRANCH, PATH, ROOT = 'magudeshhmw', 'magudeshhmw.github.io', 'main', 'sample/image', 'Highlights'
 tree = json.loads(subprocess.check_output(['gh', 'api', f'repos/{USER}/{REPO}/git/trees/{BRANCH}?recursive=1']))
 IMG = re.compile(r'\.(jpe?g|png|webp|gif|avif)$', re.I); groups = {}
 for t in tree['tree']:
@@ -26,7 +26,7 @@ print('albums.js:', [(a['title'], len(a['imgs'])) for a in albums])
 
 # ---- Google Images: list every photo on the gallery page, in its structured data and in the sitemap ----
 from html import escape
-SITE = f'https://{USER}.github.io/{REPO}/'
+SITE = f'https://{USER}.github.io/'
 PERSON = 'Magudeshwaran H (Magudesh), AI developer from Salem, Tamil Nadu'
 site_url = lambda u: u.replace(f'https://raw.githubusercontent.com/{USER}/{REPO}/{BRANCH}/', SITE)
 root = os.path.join(os.path.dirname(__file__), '..')
