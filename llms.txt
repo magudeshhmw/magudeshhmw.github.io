@@ -1,0 +1,28 @@
+# Magudeshwaran H (Magudesh, HMW)
+
+> AI developer and AI agents developer from Salem, Tamil Nadu, India. Builds AI agents, LLM apps and RAG systems. Gen AI Application Developer Intern at Zensar Technologies (March to August 2026). Google Student Ambassador.
+
+## Main pages
+- [Portfolio](https://magudeshhmw.github.io/its_me/): about, experience, projects, skills, contact
+- [Event photo gallery](https://magudeshhmw.github.io/its_me/gallery.html): every event album
+
+## Photos of Magudeshwaran H, by event
+- [AMD AI DevDay](https://magudeshhmw.github.io/its_me/photos/amd-ai-devday.html): 10 photos. AMD AI DevDay India 2026 at the Taj West End, Bengaluru: talks on building the open AI future for developers.
+- [AI DevCon India](https://magudeshhmw.github.io/its_me/photos/ai-devcon-india.html): 6 photos. AI DevCon India (2nd edition), the AI developers conference in Bengaluru, 12 to 13 March 2026.
+- [Google AI Labs](https://magudeshhmw.github.io/its_me/photos/google-ai-labs.html): 7 photos. Google Cloud AI Labs '25 in Bengaluru: hands-on sessions on Gemini, Gemini CLI and building agents on Google Cloud.
+- [Gen AI](https://magudeshhmw.github.io/its_me/photos/gen-ai.html): 5 photos. A generative AI event and project showcase.
+- [Agentic AI Day](https://magudeshhmw.github.io/its_me/photos/agentic-ai-day.html): 22 photos. Agentic AI Day by Google Cloud and Hack2skill in Bengaluru, a large hackathon for building AI agents, with our team.
+- [AI Hack Day](https://magudeshhmw.github.io/its_me/photos/ai-hack-day.html): 7 photos. Bengaluru AI Hack Day at Polaris School of Technology.
+- [AWS Summit](https://magudeshhmw.github.io/its_me/photos/aws-summit.html): 8 photos. AWS Summit Bengaluru.
+- [Cyber Horizon](https://magudeshhmw.github.io/its_me/photos/cyber-horizon.html): 4 photos. Cyber Horizon 2025 by Livewire and TechConverge in Salem, Tamil Nadu.
+- [GDG DevFest](https://magudeshhmw.github.io/its_me/photos/gdg-devfest.html): 11 photos. GDG DevFest Bengaluru 2026 by Google Developer Groups, at the Google office.
+- [GitHub Universe](https://magudeshhmw.github.io/its_me/photos/github-universe.html): 12 photos. GitHub Universe '26 on the Road in Bengaluru.
+- [Hexaware](https://magudeshhmw.github.io/its_me/photos/hexaware.html): 6 photos. A visit and session at Hexaware Technologies.
+- [Microsoft Build](https://magudeshhmw.github.io/its_me/photos/microsoft-build.html): 12 photos. Microsoft Build at the Microsoft Innovation Hub, Bengaluru: asking questions on stage and receiving a prize.
+- [Paytm](https://magudeshhmw.github.io/its_me/photos/paytm.html): 3 photos. A visit to the Paytm office.
+- [Robo Dog](https://magudeshhmw.github.io/its_me/photos/robo-dog.html): 2 photos. A robotics demo with a four-legged robot dog.
+- [Highlights](https://magudeshhmw.github.io/its_me/photos/highlights.html): 4 photos. Favourite moments of Magudeshwaran H, AI developer from Salem, Tamil Nadu.
+
+## Profiles
+- GitHub: https://github.com/magudeshhmw
+- LinkedIn: https://www.linkedin.com/in/magudesh
