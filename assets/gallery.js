@@ -28,7 +28,7 @@ window.GALLERY = {
     if (Array.isArray(saved)) saved = { t: 0, albums: saved };
     /* a saved copy from before the albums were last changed (renamed/added) is thrown away */
     const snap = Array.isArray(window.GALLERY_SNAPSHOT) ? window.GALLERY_SNAPSHOT : [];
-    const sig = a => a.map(x => x.title + ':' + x.imgs.length).sort().join('|'), ver = sig(snap);
+    const sig = a => a.map(x => x.title + ':' + x.imgs.map(i => i.name).join(',')).sort().join('|'), ver = sig(snap);
     if (saved && snap.length && saved.v !== ver) { saved = null; try { localStorage.removeItem(key); } catch (e) {} }
     if (saved && Date.now() - saved.t < TTL) return saved.albums;
     try {
